@@ -172,22 +172,22 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-zinc-50 p-4 md:p-6 font-sans">
-      <Card className="w-full max-w-xl shadow-2xl border-none rounded-3xl overflow-hidden bg-white">
-        <CardHeader className="space-y-4 text-center bg-zinc-50 pb-6 pt-8 md:pb-8 md:pt-10 border-b border-zinc-100">
-          <div className="mx-auto mb-3 flex justify-center">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-zinc-50 p-4 font-sans">
+      <Card className={`w-full ${isSignUp ? 'max-w-lg' : 'max-w-md'} shadow-2xl border border-zinc-200/70 rounded-2xl overflow-hidden bg-white transition-all`}>
+        <CardHeader className="space-y-2.5 text-center bg-zinc-50/80 py-5 px-6 border-b border-zinc-100">
+          <div className="mx-auto flex justify-center">
             <img 
               src="https://www.ginzalimited.com/cdn/shop/files/Ginza_logo.jpg?v=1668509673&width=800" 
               alt="GINZA Logo" 
-              className="w-56 md:w-72 h-auto object-contain rounded-2xl shadow-lg border border-zinc-200/85 bg-white p-2"
+              className="h-12 md:h-14 w-auto max-w-[150px] object-contain rounded-xl shadow-xs border border-zinc-200/80 bg-white px-2.5 py-1"
               referrerPolicy="no-referrer"
             />
           </div>
-          <CardTitle className="text-xl md:text-2xl font-black tracking-tight text-zinc-900 flex flex-col items-center gap-1">
-            <span className="text-black font-extrabold text-2xl md:text-3xl">Sales Pulse</span>
-            <span className="text-xs font-black uppercase tracking-[0.15em] text-zinc-400 mt-1">Ginza Ltd.</span>
+          <CardTitle className="tracking-tight text-zinc-900 flex flex-col items-center gap-0.5">
+            <span className="text-black font-extrabold text-xl md:text-2xl leading-tight">Sales Pulse</span>
+            <span className="text-[10px] font-black uppercase tracking-[0.18em] text-zinc-400">Ginza Ltd.</span>
           </CardTitle>
-          <CardDescription className="text-xs md:text-sm text-zinc-500 font-medium px-4">
+          <CardDescription className="text-xs text-zinc-500 font-medium">
             {isForgotPassword 
               ? 'Reset your Sales Pulse password' 
               : isSignUp 
@@ -195,18 +195,18 @@ export default function Login() {
                 : 'Access your Sales Pulse dashboard'}
           </CardDescription>
         </CardHeader>
-        <CardContent className="p-5 md:p-8 space-y-6">
+        <CardContent className="p-5 md:p-6 space-y-4">
           {isForgotPassword ? (
             <form onSubmit={handleResetRequest} className="space-y-4">
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <Label htmlFor="reset-email" className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 ml-1">Email ID</Label>
                 <div className="relative">
-                  <Mail className="absolute left-3.5 top-3.5 h-4 w-4 text-zinc-400" />
+                  <Mail className="absolute left-3.5 top-3 h-4 w-4 text-zinc-400" />
                   <Input
                     id="reset-email"
                     type="email"
                     placeholder="name@ginzalimited.com"
-                    className="pl-11 h-12 bg-zinc-50 border-zinc-200 rounded-xl"
+                    className="pl-10 h-11 bg-zinc-50 border-zinc-200 rounded-xl"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
@@ -214,11 +214,11 @@ export default function Login() {
                 </div>
               </div>
 
-              <Button type="submit" className="w-full h-12 bg-black hover:bg-zinc-800 text-white font-black rounded-xl shadow-lg mt-4 disabled:opacity-50 transition-all active:scale-[0.98]" disabled={loading}>
+              <Button type="submit" className="w-full h-11 bg-black hover:bg-zinc-800 text-white font-black rounded-xl shadow-md mt-2 disabled:opacity-50 transition-all active:scale-[0.98]" disabled={loading}>
                 {loading ? 'Sending link...' : 'Send Password Recovery Link'}
               </Button>
 
-              <div className="text-center pt-2">
+              <div className="text-center pt-1">
                 <button
                   type="button"
                   onClick={() => setIsForgotPassword(false)}
@@ -309,7 +309,7 @@ export default function Login() {
                 </>
               )}
 
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <Label htmlFor="email" className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 ml-1">Email ID</Label>
                 <div className="relative">
                   <Mail className="absolute left-3.5 top-3.5 h-4 w-4 text-zinc-400" />
@@ -317,7 +317,7 @@ export default function Login() {
                     id="email"
                     type="email"
                     placeholder="name@ginzalimited.com"
-                    className="pl-11 h-12 bg-zinc-50 border-zinc-200 rounded-xl"
+                    className="pl-10 h-11 bg-zinc-50 border-zinc-200 rounded-xl"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
@@ -325,7 +325,7 @@ export default function Login() {
                 </div>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <div className="flex items-center justify-between px-1">
                   <Label htmlFor="password" className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Password</Label>
                   {!isSignUp && (
@@ -344,7 +344,7 @@ export default function Login() {
                     id="password"
                     type="password"
                     placeholder="••••••••"
-                    className="pl-11 h-12 bg-zinc-50 border-zinc-200 rounded-xl"
+                    className="pl-10 h-11 bg-zinc-50 border-zinc-200 rounded-xl"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
@@ -352,7 +352,7 @@ export default function Login() {
                 </div>
               </div>
 
-              <Button type="submit" className="w-full h-12 bg-black hover:bg-zinc-800 text-white font-black rounded-xl shadow-lg mt-4 disabled:opacity-50 transition-all active:scale-[0.98]" disabled={loading}>
+              <Button type="submit" className="w-full h-11 bg-black hover:bg-zinc-800 text-white font-black rounded-xl shadow-md mt-2 disabled:opacity-50 transition-all active:scale-[0.98]" disabled={loading}>
                 {loading ? (isSignUp ? 'Creating Account...' : 'Signing in...') : (isSignUp ? 'Create Account' : 'Sign In')}
               </Button>
             </form>
