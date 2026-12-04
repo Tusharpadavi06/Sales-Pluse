@@ -176,7 +176,7 @@ export default function App() {
         </div>
 
         <Sidebar user={profile} isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-        <main className="flex-1 min-w-0 p-4 md:p-8">
+        <main className="flex-1 min-w-0 p-2.5 md:p-3">
           <Routes>
             <Route 
               path="/" 

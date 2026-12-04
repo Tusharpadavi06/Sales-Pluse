@@ -129,7 +129,7 @@ function ActualCellInput({
     <Input 
       type="number"
       className={cn(
-        "h-10 px-2.5 text-[11px] tabular-nums rounded-lg border-zinc-300 transition-colors pt-1.5",
+        "h-7 px-2 text-[11px] tabular-nums rounded-md border-zinc-300 transition-colors pt-1",
         hasActual 
           ? "bg-yellow-100 border-yellow-400 text-black font-black focus:bg-yellow-50 focus:border-yellow-500 shadow-sm" 
           : "font-bold text-zinc-800"
@@ -435,34 +435,34 @@ export default function ActualEntry({ user, entries, setEntries, filters, setFil
   const totalGap = (aggregateActual - totalPlanned);
 
   return (
-    <div className="space-y-4 animate-in fade-in duration-700">
-      <header className="flex items-center justify-between bg-black text-white py-3 px-5 rounded-2xl shadow-xl shadow-black/10">
-        <div className="flex items-center gap-3.5">
-          <div className="p-2 bg-white/10 rounded-xl">
-            <TrendingUp className="h-5 w-5 text-white" />
+    <div className="flex flex-col md:h-[calc(100vh-1.5rem)] space-y-2 animate-in fade-in duration-700">
+      <header className="shrink-0 flex items-center justify-between bg-black text-white py-1.5 px-4 rounded-xl shadow-lg shadow-black/10">
+        <div className="flex items-center gap-3">
+          <div className="p-1.5 bg-white/10 rounded-lg">
+            <TrendingUp className="h-4 w-4 text-white" />
           </div>
           <div>
-            <h2 className="text-lg font-black italic tracking-tighter leading-tight">Monthly Pipeline Entry</h2>
-            <p className="text-white/50 text-[10px] font-bold uppercase tracking-widest">Fiscal Cycle: {currentFilters.year}</p>
+            <h2 className="text-base font-black italic tracking-tighter leading-tight">Monthly Pipeline Entry</h2>
+            <p className="text-white/50 text-[9px] font-bold uppercase tracking-widest">Fiscal Cycle: {currentFilters.year}</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <Button onClick={handleSave} disabled={loading} className="bg-white text-black hover:bg-zinc-200 px-4 h-9 text-xs font-black gap-1.5 rounded-lg">
+          <Button onClick={handleSave} disabled={loading} className="bg-white text-black hover:bg-zinc-200 px-3.5 h-8 text-xs font-black gap-1.5 rounded-lg">
             <Save className="h-3.5 w-3.5" />
             {loading ? 'COMMITTING...' : 'COMMIT UPDATES'}
           </Button>
         </div>
       </header>
 
-      {/* Master Filters - NEW */}
-      <Card className="rounded-2xl border-none shadow-sm bg-white border border-zinc-100">
-        <CardContent className="p-2.5">
-          <div className="flex flex-col md:flex-row md:flex-wrap lg:flex-nowrap items-stretch md:items-end gap-2.5">
+      {/* Master Filters */}
+      <Card className="shrink-0 rounded-xl border-none shadow-sm bg-white border border-zinc-100">
+        <CardContent className="p-1.5">
+          <div className="flex flex-col md:flex-row md:flex-wrap lg:flex-nowrap items-stretch md:items-end gap-2">
             {(user.role === 'Admin' || user.role === 'Branch Head') && (
-              <div className="space-y-1 flex-1 min-w-[130px] md:max-w-[200px]">
+              <div className="space-y-0.5 flex-1 min-w-[120px] md:max-w-[190px]">
                 <label className="text-[9px] font-black uppercase text-zinc-500 px-1">Branch Context</label>
                 <select 
-                  className="w-full h-9 px-3 text-xs bg-zinc-50 border border-zinc-150 rounded-lg outline-none focus:ring-1 focus:ring-black appearance-none font-bold"
+                  className="w-full h-8 px-2.5 text-xs bg-zinc-50 border border-zinc-200/80 rounded-lg outline-none focus:ring-1 focus:ring-black appearance-none font-bold"
                   value={currentFilters.branch}
                   onChange={e => updateFilters({...currentFilters, branch: e.target.value, employee: 'All'})}
                 >
@@ -475,10 +475,10 @@ export default function ActualEntry({ user, entries, setEntries, filters, setFil
               </div>
             )}
 
-            <div className="space-y-1 flex-1 min-w-[130px] md:max-w-[180px]">
+            <div className="space-y-0.5 flex-1 min-w-[120px] md:max-w-[170px]">
               <label className="text-[9px] font-black uppercase text-zinc-500 px-1">Unit Type</label>
               <select 
-                className="w-full h-9 px-3 text-xs bg-zinc-50 border border-zinc-150 rounded-lg outline-none focus:ring-1 focus:ring-black appearance-none font-bold"
+                className="w-full h-8 px-2.5 text-xs bg-zinc-50 border border-zinc-200/80 rounded-lg outline-none focus:ring-1 focus:ring-black appearance-none font-bold"
                 value={currentFilters.unit}
                 onChange={e => updateFilters({...currentFilters, unit: e.target.value})}
               >
@@ -487,10 +487,10 @@ export default function ActualEntry({ user, entries, setEntries, filters, setFil
               </select>
             </div>
 
-            <div className="space-y-1 flex-1 min-w-[100px] md:max-w-[120px]">
+            <div className="space-y-0.5 flex-1 min-w-[100px] md:max-w-[120px]">
               <label className="text-[9px] font-black uppercase text-zinc-500 px-1">Fiscal Year</label>
               <select 
-                className="w-full h-9 px-3 text-xs bg-zinc-50 border border-zinc-150 rounded-lg outline-none focus:ring-1 focus:ring-black appearance-none font-bold"
+                className="w-full h-8 px-2.5 text-xs bg-zinc-50 border border-zinc-200/80 rounded-lg outline-none focus:ring-1 focus:ring-black appearance-none font-bold"
                 value={currentFilters.year}
                 onChange={e => updateFilters({...currentFilters, year: e.target.value})}
               >
@@ -500,10 +500,10 @@ export default function ActualEntry({ user, entries, setEntries, filters, setFil
             </div>
 
             {(user.role === 'Admin' || user.role === 'Branch Head') && (
-              <div className="space-y-1 flex-1 min-w-[130px] md:max-w-[180px]">
+              <div className="space-y-0.5 flex-1 min-w-[120px] md:max-w-[175px]">
                 <label className="text-[9px] font-black uppercase text-zinc-500 px-1">Managed Staff</label>
                 <select 
-                  className="w-full h-9 px-3 text-xs bg-zinc-50 border border-zinc-150 rounded-lg outline-none focus:ring-1 focus:ring-black appearance-none font-bold"
+                  className="w-full h-8 px-2.5 text-xs bg-zinc-50 border border-zinc-200/80 rounded-lg outline-none focus:ring-1 focus:ring-black appearance-none font-bold"
                   value={currentFilters.employee}
                   onChange={e => updateFilters({...currentFilters, employee: e.target.value})}
                 >
@@ -533,13 +533,13 @@ export default function ActualEntry({ user, entries, setEntries, filters, setFil
               </div>
             )}
 
-            <div className="space-y-1 flex-1 min-w-[160px]">
+            <div className="space-y-0.5 flex-1 min-w-[150px]">
               <label className="text-[9px] font-black uppercase text-zinc-500 px-1">Search Customer</label>
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-400" />
+                <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-400" />
                 <Input 
                   placeholder="Filter entries..."
-                  className="h-9 pl-9 text-xs bg-zinc-50 border-zinc-150 rounded-lg font-bold"
+                  className="h-8 pl-8 text-xs bg-zinc-50 border-zinc-200/80 rounded-lg font-bold"
                   value={filters.customer || ''}
                   onChange={e => updateFilters({...filters, customer: e.target.value})}
                 />
@@ -549,38 +549,38 @@ export default function ActualEntry({ user, entries, setEntries, filters, setFil
         </CardContent>
       </Card>
 
-      <Card className="border-none shadow-2xl rounded-3xl overflow-hidden bg-white">
-        <CardContent className="p-0">
-          <div className="overflow-auto max-h-[calc(100vh-320px)] border-b border-zinc-200">
-             <table className="w-full border-collapse">
+      <Card className="flex-1 min-h-[460px] flex flex-col border-none shadow-xl rounded-2xl overflow-hidden bg-white">
+        <CardContent className="p-0 flex-1 flex flex-col min-h-0">
+          <div className="flex-1 overflow-auto border-b border-zinc-200">
+             <table className="w-full border-separate border-spacing-0">
               <thead>
-                <tr className="bg-zinc-100 border-b-2 border-zinc-200">
-                  <th className="p-4 text-left text-xs font-black uppercase tracking-widest text-zinc-800 sticky top-0 md:sticky md:left-0 bg-zinc-100 z-20 md:z-30 md:shadow-[2px_0_5px_-2px_rgba(0,0,0,0.05)] border-r border-zinc-200/85 min-w-[240px] md:min-w-[280px]">
+                <tr className="bg-zinc-100">
+                  <th className="py-2 px-3 text-left text-[11px] font-black uppercase tracking-widest text-zinc-800 sticky top-0 md:left-0 bg-zinc-100 z-30 md:z-40 md:shadow-[2px_0_5px_-2px_rgba(0,0,0,0.08)] border-b-2 border-zinc-200 border-r border-r-zinc-200/85 min-w-[190px] md:min-w-[210px]">
                     Entity Context
                   </th>
                   {MONTHS.map(month => (
-                    <th key={month} className="p-4 text-center text-xs font-black uppercase tracking-wide min-w-[230px] text-zinc-800 sticky top-0 bg-zinc-100 z-20">
+                    <th key={month} className="py-2 px-2 text-center text-[11px] font-black uppercase tracking-wide min-w-[175px] text-zinc-800 sticky top-0 bg-zinc-100 z-30 border-b-2 border-zinc-200">
                       {month}
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-100">
+              <tbody>
                 {displayEntries.map((entry) => {
                   const computedMonthData = computeMonthDataForEntry(entry);
                   
                   return (
                     <tr key={entry.id} className="hover:bg-zinc-50/40 transition-colors group">
-                      <td className="p-4 relative md:sticky md:left-0 bg-white md:shadow-[3px_0_12px_-5px_rgba(0,0,0,0.12)] z-10 border-r border-zinc-100 min-w-[240px] md:min-w-[280px]">
-                        <p className="text-sm font-black text-black leading-tight mb-1">{entry.customer_name}</p>
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-[10px] font-extrabold text-zinc-500 flex items-center gap-1 bg-zinc-50 px-1.5 py-0.5 rounded border border-zinc-150">
+                      <td className="py-1.5 px-2.5 relative md:sticky md:left-0 bg-white group-hover:bg-zinc-50 md:shadow-[4px_0_12px_-4px_rgba(0,0,0,0.12)] z-10 md:z-20 border-b border-zinc-100 border-r border-r-zinc-200/80 min-w-[190px] md:min-w-[210px] align-top">
+                        <p className="text-xs font-black text-black leading-snug mb-1">{entry.customer_name}</p>
+                        <div className="flex flex-wrap items-center gap-1">
+                          <span className="text-[9px] font-extrabold text-zinc-500 flex items-center gap-0.5 bg-zinc-50 px-1.5 py-0.5 rounded border border-zinc-200/70">
                             <AlertCircle className="h-2.5 w-2.5 text-zinc-400" /> {entry.unit}
                           </span>
-                          <span className="text-[10px] font-black px-1.5 py-0.5 bg-black/5 text-zinc-700 rounded uppercase tracking-wide">
+                          <span className="text-[9px] font-black px-1.5 py-0.5 bg-black/5 text-zinc-700 rounded uppercase tracking-wide">
                             {employees.find(e => e.id === entry.salesperson_id || e.full_name === entry.salesperson_id)?.full_name || entry.salesperson_id || 'Unassigned'}
                           </span>
-                          <span className="text-[10px] font-bold text-zinc-400 italic">@{entry.branch}</span>
+                          <span className="text-[9px] font-bold text-zinc-400 italic">@{entry.branch}</span>
                         </div>
                       </td>
                       
@@ -594,36 +594,34 @@ export default function ActualEntry({ user, entries, setEntries, filters, setFil
                         const hasActual = actualVal !== undefined && actualVal !== null && actualVal !== '' && Number(actualVal) > 0;
                         
                         return (
-                          <td key={month} className="p-4 transition-all border-x border-zinc-50 bg-white hover:bg-zinc-50/10">
-                            <div className="space-y-3.5">
-                              {/* Target Values Block - Bold, Professional, Clean */}
-                              <div className="space-y-1.5">
-                                <div className="flex items-center justify-between px-3 py-1.5 bg-zinc-100 border border-zinc-200 rounded-lg">
-                                  <span className="text-[9px] font-black text-zinc-700 uppercase tracking-wider">Target Value</span>
-                                  <span className="text-[11px] font-black text-zinc-950 tabular-nums">{formatCurrency(originalTarget)}</span>
-                                </div>
-                                <div className={cn(
-                                  "flex items-center justify-between px-3 py-1.5 rounded-lg border transition-colors",
-                                  carryForward < 0 
-                                    ? "bg-amber-100 border-amber-300 text-amber-950" 
-                                    : carryForward > 0 
-                                      ? "bg-sky-100 border-sky-300 text-sky-950"
-                                      : "bg-zinc-50 border-zinc-200/50 text-zinc-500"
+                          <td key={month} className="py-1 px-1.5 transition-all border-b border-zinc-100 border-x border-x-zinc-100/60 bg-white hover:bg-zinc-50/10 align-top">
+                            <div className="space-y-1">
+                              {/* Target Values Block */}
+                              <div className="flex items-center justify-between px-2 py-0.5 bg-zinc-100 border border-zinc-200 rounded-md">
+                                <span className="text-[8px] font-black text-zinc-700 uppercase tracking-wider">Target</span>
+                                <span className="text-[10px] font-black text-zinc-950 tabular-nums">{formatCurrency(originalTarget)}</span>
+                              </div>
+                              <div className={cn(
+                                "flex items-center justify-between px-2 py-0.5 rounded-md border transition-colors",
+                                carryForward < 0 
+                                  ? "bg-amber-100 border-amber-300 text-amber-950" 
+                                  : carryForward > 0 
+                                    ? "bg-sky-100 border-sky-300 text-sky-950"
+                                    : "bg-zinc-50 border-zinc-200/50 text-zinc-500"
+                              )}>
+                                <span className="text-[8px] font-black uppercase tracking-wider">Total Target</span>
+                                <span className={cn(
+                                  "text-[10px] font-black tabular-nums",
+                                  carryForward < 0 ? "text-amber-900" : carryForward > 0 ? "text-sky-900" : "text-zinc-600"
                                 )}>
-                                  <span className="text-[9px] font-black uppercase tracking-wider">Total Target</span>
-                                  <span className={cn(
-                                    "text-[11px] font-black tabular-nums",
-                                    carryForward < 0 ? "text-amber-900" : carryForward > 0 ? "text-sky-900" : "text-zinc-650"
-                                  )}>
-                                    {formatCurrency(totalTarget)}
-                                  </span>
-                                </div>
+                                  {formatCurrency(totalTarget)}
+                                </span>
                               </div>
                               
                               {/* Input Box Block - Highlight in yellow when actual amount entered */}
-                              <div className="relative group/input pt-1.5">
+                              <div className="relative isolate z-0 group/input pt-1">
                                 <label className={cn(
-                                  "absolute -top-1 left-2 px-1.5 py-0.5 text-[8px] font-black uppercase z-10 rounded-md transition-colors border shadow-sm tracking-wider",
+                                  "absolute -top-0.5 left-1.5 px-1 py-0 text-[7px] font-black uppercase z-[1] rounded transition-colors border tracking-wider leading-tight",
                                   hasActual 
                                     ? "bg-yellow-300 border-yellow-500 text-yellow-950" 
                                     : "bg-zinc-100 border-zinc-300 text-zinc-600"
@@ -638,19 +636,19 @@ export default function ActualEntry({ user, entries, setEntries, filters, setFil
                                 />
                               </div>
                               
-                              {/* Gap Block - Highly styled, bold values */}
+                              {/* Gap Block */}
                               <div className={cn(
-                                "flex items-center justify-between px-3 py-1.5 rounded-lg border",
+                                "flex items-center justify-between px-2 py-0.5 rounded-md border",
                                 gap > 0 
                                   ? "bg-emerald-50 border-emerald-300 text-emerald-950 font-black" 
                                   : gap < 0 
                                     ? "bg-rose-50 border-rose-300 text-rose-950 font-black" 
                                     : "bg-zinc-50 border-zinc-200 text-zinc-500"
                               )}>
-                                <span className="text-[10px] font-black uppercase tracking-wider">GAP</span>
+                                <span className="text-[8px] font-black uppercase tracking-wider">GAP</span>
                                 <span className={cn(
-                                  "text-[11px] font-extrabold tabular-nums",
-                                  gap > 0 ? "text-emerald-700 font-black" : (gap < 0 ? "text-rose-600 font-black animate-pulse" : "text-zinc-650")
+                                  "text-[10px] font-extrabold tabular-nums",
+                                  gap > 0 ? "text-emerald-700 font-black" : (gap < 0 ? "text-rose-600 font-black" : "text-zinc-600")
                                 )}>
                                   {gap > 0 ? `+${formatCurrency(gap)}` : (gap < 0 ? `-${formatCurrency(Math.abs(gap))}` : formatCurrency(0))}
                                 </span>
@@ -668,8 +666,8 @@ export default function ActualEntry({ user, entries, setEntries, filters, setFil
         </CardContent>
       </Card>
       
-      <Card className="bg-zinc-950 text-white py-2 px-5 rounded-xl border border-zinc-900 shadow-lg">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+      <Card className="shrink-0 bg-zinc-950 text-white py-1.5 px-4 rounded-xl border border-zinc-900 shadow-lg">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <div className="flex items-center gap-1.5">
               <span className="text-[8px] font-black uppercase text-zinc-500 tracking-wider">Total Planned:</span>

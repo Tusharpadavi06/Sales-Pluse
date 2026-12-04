@@ -594,48 +594,47 @@ export default function TargetPlanning({ user, rows, setRows, filters, setFilter
   };
 
   return (
-    <div className="space-y-6 animate-in slide-in-from-bottom-4 duration-500">
-      <header className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+    <div className="flex flex-col md:h-[calc(100vh-1.5rem)] space-y-2 animate-in slide-in-from-bottom-4 duration-500">
+      <header className="shrink-0 flex flex-col md:flex-row items-start md:items-center justify-between gap-2">
         <div>
-          <h2 className="text-3xl font-black italic tracking-tighter">Target Planning</h2>
-          <p className="text-zinc-400 text-sm font-bold uppercase tracking-widest">Master Grid Entry - FY {currentFilters.year}</p>
+          <h2 className="text-xl font-black italic tracking-tighter leading-tight">Target Planning</h2>
+          <p className="text-zinc-400 text-[10px] font-bold uppercase tracking-widest">Master Grid Entry - FY {currentFilters.year}</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {user.role === 'Admin' && (
             <Button 
               variant="outline" 
               onClick={downloadCSV}
-              className="gap-2 border-green-600 border-2 text-green-700 font-black hover:bg-green-50"
+              className="h-8 px-3 text-xs gap-1.5 border-green-600 border-2 text-green-700 font-black hover:bg-green-50"
             >
-              <Save className="h-4 w-4" />
+              <Save className="h-3.5 w-3.5" />
               DATA DOWNLOAD CSV
             </Button>
           )}
           <Button 
             variant="outline" 
             onClick={() => setShowBulkEntry(true)}
-            className="gap-2 border-black border-2 text-black font-black"
+            className="h-8 px-3 text-xs gap-1.5 border-black border-2 text-black font-black"
           >
-            <Layers className="h-4 w-4" />
+            <Layers className="h-3.5 w-3.5" />
             BULK ENTRY
           </Button>
-          <Button onClick={handleSave} disabled={loading} className="gap-2 bg-black text-white px-8 font-black focus:ring-2 focus:ring-offset-2 focus:ring-black">
-            <Save className="h-4 w-4" />
+          <Button onClick={handleSave} disabled={loading} className="h-8 px-5 text-xs gap-1.5 bg-black text-white font-black focus:ring-2 focus:ring-offset-2 focus:ring-black">
+            <Save className="h-3.5 w-3.5" />
             {loading ? 'SAVING...' : 'SAVE CHANGES'}
           </Button>
         </div>
       </header>
 
       {/* Master Filters */}
-      {/* Master Filters - NEW */}
-      <Card className="rounded-2xl border-none shadow-sm bg-white border border-zinc-100">
-         <CardContent className="p-2.5">
-           <div className="flex flex-col md:flex-row md:flex-wrap lg:flex-nowrap items-stretch md:items-end gap-3">
+      <Card className="shrink-0 rounded-xl border-none shadow-sm bg-white border border-zinc-100">
+         <CardContent className="p-2">
+           <div className="flex flex-col md:flex-row md:flex-wrap lg:flex-nowrap items-stretch md:items-end gap-2">
             {(user.role === 'Admin' || user.role === 'Branch Head') && (
-              <div className="space-y-1 flex-1 min-w-[130px] md:max-w-[200px]">
+              <div className="space-y-0.5 flex-1 min-w-[120px] md:max-w-[190px]">
                 <label className="text-[9px] font-black uppercase text-zinc-500 px-1">Branch Context</label>
                 <select 
-                  className="w-full h-9 px-3 text-xs bg-zinc-50 border border-zinc-150 rounded-lg outline-none focus:ring-1 focus:ring-black appearance-none font-bold"
+                  className="w-full h-8 px-2.5 text-xs bg-zinc-50 border border-zinc-200/80 rounded-lg outline-none focus:ring-1 focus:ring-black appearance-none font-bold"
                   value={currentFilters.branch}
                   onChange={e => updateFilters({...currentFilters, branch: e.target.value, employee: 'All'})}
                 >
@@ -648,10 +647,10 @@ export default function TargetPlanning({ user, rows, setRows, filters, setFilter
               </div>
             )}
 
-            <div className="space-y-1 flex-1 min-w-[130px] md:max-w-[180px]">
+            <div className="space-y-0.5 flex-1 min-w-[120px] md:max-w-[170px]">
               <label className="text-[9px] font-black uppercase text-zinc-500 px-1">Unit Type</label>
               <select 
-                className="w-full h-9 px-3 text-xs bg-zinc-50 border border-zinc-150 rounded-lg outline-none focus:ring-1 focus:ring-black appearance-none font-bold"
+                className="w-full h-8 px-2.5 text-xs bg-zinc-50 border border-zinc-200/80 rounded-lg outline-none focus:ring-1 focus:ring-black appearance-none font-bold"
                 value={currentFilters.unit}
                 onChange={e => updateFilters({...currentFilters, unit: e.target.value})}
               >
@@ -671,10 +670,10 @@ export default function TargetPlanning({ user, rows, setRows, filters, setFilter
               </select>
             </div>
 
-            <div className="space-y-1 flex-1 min-w-[100px] md:max-w-[120px]">
+            <div className="space-y-0.5 flex-1 min-w-[100px] md:max-w-[120px]">
               <label className="text-[9px] font-black uppercase text-zinc-500 px-1">Fiscal Year</label>
               <select 
-                className="w-full h-9 px-3 text-xs bg-zinc-50 border border-zinc-150 rounded-lg outline-none focus:ring-1 focus:ring-black appearance-none font-bold"
+                className="w-full h-8 px-2.5 text-xs bg-zinc-50 border border-zinc-200/80 rounded-lg outline-none focus:ring-1 focus:ring-black appearance-none font-bold"
                 value={currentFilters.year}
                 onChange={e => updateFilters({...currentFilters, year: e.target.value})}
               >
@@ -684,10 +683,10 @@ export default function TargetPlanning({ user, rows, setRows, filters, setFilter
             </div>
 
             {(user.role === 'Admin' || user.role === 'Branch Head') && (
-              <div className="space-y-1 flex-1 min-w-[130px] md:max-w-[180px]">
+              <div className="space-y-0.5 flex-1 min-w-[120px] md:max-w-[175px]">
                 <label className="text-[9px] font-black uppercase text-zinc-500 px-1">Managed Staff</label>
                 <select 
-                  className="w-full h-9 px-3 text-xs bg-zinc-50 border border-zinc-150 rounded-lg outline-none focus:ring-1 focus:ring-black appearance-none font-bold"
+                  className="w-full h-8 px-2.5 text-xs bg-zinc-50 border border-zinc-200/80 rounded-lg outline-none focus:ring-1 focus:ring-black appearance-none font-bold"
                   value={currentFilters.employee}
                   onChange={e => updateFilters({...currentFilters, employee: e.target.value})}
                 >
@@ -717,13 +716,13 @@ export default function TargetPlanning({ user, rows, setRows, filters, setFilter
               </div>
             )}
 
-            <div className="space-y-1 flex-1 min-w-[160px]">
+            <div className="space-y-0.5 flex-1 min-w-[150px]">
               <label className="text-[9px] font-black uppercase text-zinc-500 px-1">Search Customer</label>
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-400" />
+                <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-400" />
                 <Input 
                   placeholder="Filter by customer..."
-                  className="h-9 pl-9 text-xs bg-zinc-50 border-zinc-150 rounded-lg font-bold"
+                  className="h-8 pl-8 text-xs bg-zinc-50 border-zinc-200/80 rounded-lg font-bold"
                   value={filters.customer || ''}
                   onChange={e => updateFilters({...filters, customer: e.target.value})}
                 />
@@ -734,37 +733,37 @@ export default function TargetPlanning({ user, rows, setRows, filters, setFilter
       </Card>
 
       {/* Grid Planning Table */}
-      <Card className="border-none shadow-2xl rounded-3xl overflow-hidden bg-white">
-        <CardContent className="p-0">
-          <div className="overflow-auto max-h-[calc(100vh-320px)] border-b border-zinc-200">
-            <table className="w-full border-collapse">
+      <Card className="flex-1 min-h-[460px] flex flex-col border-none shadow-xl rounded-2xl overflow-hidden bg-white">
+        <CardContent className="p-0 flex-1 flex flex-col min-h-0">
+          <div className="flex-1 overflow-auto border-b border-zinc-200">
+            <table className="w-full border-separate border-spacing-0">
               <thead>
                 <tr className="bg-zinc-900 text-white">
-                  <th className="p-4 text-left text-[10px] font-black uppercase tracking-widest sticky top-0 md:sticky md:left-0 bg-zinc-900 z-20 md:z-30 w-12 text-center">#</th>
-                  <th className="p-4 text-left text-[10px] font-black uppercase tracking-widest min-w-[200px] sticky top-0 md:sticky md:left-12 bg-zinc-900 z-20 md:z-30 border-r border-zinc-800">Customer Name</th>
-                  <th className="p-4 text-left text-[10px] font-black uppercase tracking-widest min-w-[120px] sticky top-0 bg-zinc-900 z-20">Unit</th>
+                  <th className="py-2 px-2 text-center text-[10px] font-black uppercase tracking-widest sticky top-0 md:left-0 bg-zinc-900 z-30 md:z-40 w-10 min-w-[40px]">#</th>
+                  <th className="py-2 px-2.5 text-left text-[10px] font-black uppercase tracking-widest min-w-[185px] sticky top-0 md:left-10 bg-zinc-900 z-30 md:z-40 border-r border-zinc-800">Customer Name</th>
+                  <th className="py-2 px-2 text-left text-[10px] font-black uppercase tracking-widest min-w-[105px] sticky top-0 bg-zinc-900 z-30">Unit</th>
                   {MONTHS.map(m => (
-                    <th key={m} className="p-4 text-center text-[10px] font-black uppercase tracking-widest min-w-[140px] sticky top-0 bg-zinc-900 z-20">
+                    <th key={m} className="py-2 px-2 text-center text-[10px] font-black uppercase tracking-widest min-w-[110px] sticky top-0 bg-zinc-900 z-30">
                       {m.substring(0, 3)}
                     </th>
                   ))}
-                  <th className="p-4 text-center text-[10px] font-black uppercase tracking-widest sticky top-0 bg-zinc-900 z-20">Del</th>
+                  <th className="py-2 px-2 text-center text-[10px] font-black uppercase tracking-widest sticky top-0 bg-zinc-900 z-30 w-11">Del</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-100">
+              <tbody>
                 {displayRows.map((row, index) => (
                   <tr key={row.id} className="hover:bg-zinc-50 transition-colors group">
-                    <td className="p-4 text-xs font-black text-zinc-300 relative md:sticky md:left-0 bg-white group-hover:bg-zinc-50 z-10 text-center border-r border-zinc-100/50">{index + 1}</td>
-                    <td className="p-4 relative md:sticky md:left-12 bg-white group-hover:bg-zinc-50 z-10 border-r border-zinc-150 min-w-[200px]">
+                    <td className="py-1 px-2 text-xs font-black text-zinc-400 relative md:sticky md:left-0 bg-white group-hover:bg-zinc-50 z-10 md:z-20 text-center border-b border-zinc-100 border-r border-r-zinc-100/80">{index + 1}</td>
+                    <td className="py-1 px-2.5 relative md:sticky md:left-10 bg-white group-hover:bg-zinc-50 z-10 md:z-20 border-b border-zinc-100 border-r border-r-zinc-200/80 min-w-[185px]">
                       <Input 
                         placeholder="Customer..." 
-                        className="h-9 text-xs font-black border-none bg-zinc-50/50 rounded-lg px-2 focus-visible:ring-1 focus-visible:ring-black mb-1"
+                        className="h-7 text-xs font-black border-none bg-zinc-50/70 rounded-md px-2 focus-visible:ring-1 focus-visible:ring-black mb-0.5"
                         value={row.customer_name}
                         spellCheck={false}
                         data-gramm="false"
                         onChange={e => updateRowField(row.id, 'customer_name', e.target.value)}
                       />
-                      <div className="flex flex-wrap items-center gap-1.5 px-2">
+                      <div className="flex flex-wrap items-center gap-1 px-1">
                         {(user.role === 'Admin' || user.role === 'Branch Head') ? (
                           <select 
                             className="text-[9px] font-black uppercase px-1 py-0.5 bg-zinc-100 text-zinc-600 rounded tracking-tighter border-none outline-none appearance-none cursor-pointer hover:bg-zinc-200 transition-colors"
@@ -791,12 +790,12 @@ export default function TargetPlanning({ user, rows, setRows, filters, setFilter
                             {employees.find(e => e.id === row.salesperson_id || e.full_name === row.salesperson_id)?.full_name || row.salesperson_id || 'Unassigned'}
                           </span>
                         )}
-                        <span className="text-[9px] font-bold text-zinc-300 italic">@{row.branch}</span>
+                        <span className="text-[9px] font-bold text-zinc-400 italic">@{row.branch}</span>
                       </div>
                     </td>
-                    <td className="p-4">
+                    <td className="py-1 px-2 border-b border-zinc-100">
                       <select 
-                        className="w-full h-9 px-2 text-[10px] font-black uppercase text-zinc-600 bg-zinc-100 rounded-lg border-none outline-none appearance-none cursor-pointer"
+                        className="w-full h-7 px-2 text-[10px] font-black uppercase text-zinc-700 bg-zinc-100 rounded-md border-none outline-none appearance-none cursor-pointer"
                         value={row.unit}
                         onChange={e => updateRowField(row.id, 'unit', e.target.value)}
                       >
@@ -804,7 +803,7 @@ export default function TargetPlanning({ user, rows, setRows, filters, setFilter
                       </select>
                     </td>
                     {MONTHS.map(m => (
-                      <td key={m} className="p-2 border-x border-zinc-50">
+                      <td key={m} className="py-1 px-2 border-b border-zinc-100 border-x border-x-zinc-50">
                         <div className="flex flex-col">
                           <span className="text-[8px] font-black text-zinc-300 uppercase self-start leading-none mb-0.5">Value</span>
                           <TargetCellInput 
@@ -814,8 +813,8 @@ export default function TargetPlanning({ user, rows, setRows, filters, setFilter
                         </div>
                       </td>
                     ))}
-                    <td className="p-4 text-center">
-                      <button onClick={() => removeRow(index)} className="text-zinc-300 hover:text-red-500 transition-colors bg-zinc-50 h-8 w-8 rounded-full flex items-center justify-center mx-auto">
+                    <td className="py-1 px-2 text-center border-b border-zinc-100">
+                      <button onClick={() => removeRow(index)} className="text-zinc-300 hover:text-red-500 transition-colors bg-zinc-50 h-7 w-7 rounded-full flex items-center justify-center mx-auto">
                         <Trash2 className="h-3 w-3" />
                       </button>
                     </td>
@@ -824,13 +823,13 @@ export default function TargetPlanning({ user, rows, setRows, filters, setFilter
               </tbody>
             </table>
           </div>
-          <div className="p-4 bg-zinc-50/20">
+          <div className="shrink-0 p-1.5 bg-zinc-50/40">
             <Button 
               variant="outline" 
-              className="w-full border-dashed border-zinc-300 h-14 rounded-2xl text-zinc-500 font-bold hover:bg-white hover:text-black transition-all"
+              className="w-full border-dashed border-zinc-300 h-8 rounded-xl text-xs text-zinc-500 font-bold hover:bg-white hover:text-black transition-all"
               onClick={addRow}
             >
-              <Plus className="h-4 w-4 mr-2" />
+              <Plus className="h-3.5 w-3.5 mr-1.5" />
               ADD INDIVIDUAL TARGET ROW
             </Button>
           </div>
